@@ -4,6 +4,9 @@ __pycache__/
 .venv/
 venv/
 
+# VS Code settings
+.vscode/
+
 # Files written by the game while you play (your own games and questions)
 data/games.csv
 data/exchanges.csv
