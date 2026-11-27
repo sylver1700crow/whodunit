@@ -1,0 +1,9 @@
+# Python cache
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# Files written by the game while you play (your own games and questions)
+data/games.csv
+data/exchanges.csv

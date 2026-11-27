@@ -1,0 +1,109 @@
+/* ============================================================
+   Style of the game "Whodunit?"  (loaded by app.py at launch)
+   ============================================================
+   The blue theme (button colours, font, rounded corners) is in app.py.
+   This file only adds the "cards": banner, case, verdict…
+   Each class here matches an elem_classes="..." in app.py.
+   The "var(--...)" colours come from Gradio: they adapt to dark mode. */
+
+/* The page stays centred, without stretching on very wide screens */
+.gradio-container {
+    max-width: 1200px !important;
+    margin: auto !important;
+}
+
+/* ---------- 1. The title banner ---------- */
+.banner {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    padding: 22px 30px;
+    border-radius: 18px;
+    background: linear-gradient(120deg, #1e3a8a 0%, #2563eb 55%, #38bdf8 100%);
+    box-shadow: 0 8px 24px rgba(37, 99, 235, 0.25);
+}
+.banner h1 {
+    margin: 0 !important;
+    font-size: 2.3rem !important;
+    color: white !important;
+}
+.banner p {
+    margin: 4px 0 0 !important;
+    color: #dbeafe !important;
+    font-size: 1.05rem;
+}
+/* The magnifying glass swings gently, like a detective searching */
+.banner .magnifier {
+    font-size: 3.2rem;
+    animation: swing 3s ease-in-out infinite;
+}
+@keyframes swing {
+    0%, 100% { transform: rotate(-12deg); }
+    50%      { transform: rotate(12deg) translateX(6px); }
+}
+
+/* ---------- 3. The case, shown as a case file ---------- */
+.case-card {
+    border-left: 6px solid #2563eb !important;
+    border-radius: 12px !important;
+    padding: 12px 22px !important;
+    background: var(--block-background-fill);
+    box-shadow: var(--block-shadow);
+}
+
+/* Gradio puts the class on two nested boxes: only the outer box is styled */
+.case-card .case-card,
+.flatmate-card .flatmate-card,
+.verdict .verdict {
+    border: none !important;
+    box-shadow: none !important;
+    background: transparent !important;
+    padding: 0 !important;
+    animation: none !important;
+}
+
+/* ---------- 4. The flatmate's personality and the counter ---------- */
+.flatmate-card {
+    border-radius: 10px !important;
+    padding: 8px 14px !important;
+    background: rgba(56, 189, 248, 0.12);
+}
+.counter {
+    font-size: 1.05rem;
+    letter-spacing: 1px;
+}
+.status {
+    font-style: italic;
+    color: #2563eb;
+}
+
+/* ---------- 6. The accusation area, with a dashed frame ---------- */
+.accusation-area {
+    border: 2px dashed #93c5fd !important;
+    border-radius: 16px !important;
+    padding: 14px !important;
+}
+
+/* ---------- 7. The verdict: green, orange or red depending on the result ---------- */
+.verdict {
+    border: 2px solid;
+    border-radius: 16px !important;
+    padding: 16px 26px !important;
+    animation: pop-in 0.5s ease-out;
+}
+.verdict.won  { border-color: #16a34a; background: rgba(22, 163, 74, 0.08); }    /* culprit + evidence */
+.verdict.half { border-color: #f59e0b; background: rgba(245, 158, 11, 0.08); }   /* one of the two */
+.verdict.lost { border-color: #dc2626; background: rgba(220, 38, 38, 0.08); }    /* neither */
+/* The verdict arrives with a little "pop" (it grows, then settles) */
+@keyframes pop-in {
+    0%   { transform: translateY(12px) scale(0.95); }
+    60%  { transform: translateY(0) scale(1.02); }
+    100% { transform: none; }
+}
+
+/* ---------- The footer ---------- */
+.footer {
+    text-align: center;
+    font-size: 0.85rem;
+    opacity: 0.7;
+}
